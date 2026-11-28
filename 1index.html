@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #ffe0e8, #f8c8dc, #fce4ec);
+    overflow: hidden;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.85);
+    max-width: 420px;
+    width: 100%;
+    padding: 40px 28px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(150,50,90,0.15);
+    position: relative;
+    z-index: 2;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.heart {
+    font-size: 65px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% {transform: scale(1.15);}
+}
+
+h1 {
+    color: #d6336c;
+    margin: 18px 0;
+    font-size: 34px;
+}
+
+p {
+    color: #70515e;
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+button {
+    border: none;
+    background: #e75480;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #c93668;
+    transform: scale(1.05);
+}
+
+#response {
+    display: none;
+    margin-top: 25px;
+    color: #d6336c;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.floating {
+    position: absolute;
+    bottom: -30px;
+    animation: floatUp 7s linear infinite;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="heart">❤️</div>
+
+    <h1>I'm Sorry...</h1>
+
+    <p>
+        I know I may have hurt you, and I'm truly sorry.
+        I never wanted to make you feel bad.
+        <br><br>
+        I know words can't change what happened,
+        but I genuinely want you to know that
+        you matter to me.
+        <br><br>
+        I don't expect everything to become okay
+        instantly. I just hope you can understand
+        how sorry I am.
+    </p>
+
+    <button onclick="forgive()">Can you forgive me? ❤️</button>
+
+    <div id="response">
+        Thank you for giving me a chance. 🥺❤️
+        <br>
+        You mean a lot to me.
+    </div>
+</div>
+
+<script>
+function forgive() {
+    document.getElementById("response").style.display = "block";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
