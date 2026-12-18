@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Little Surprise for Yui</title>
+<style>
+:root{--pink:#ff5c91;--rose:#ff9dbb;--deep:#a51f57;--ink:#4b1830;--paper:#fff9fc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff4f8;color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}.page{min-height:100svh;display:none;align-items:center;justify-content:center;padding:28px 18px;position:relative;overflow:hidden}#p1{display:flex}.page:target{display:flex;animation:appear .7s ease both}body:has(.page:target) #p1:not(:target){display:none}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card{width:min(560px,100%);background:rgba(255,255,255,.88);border:1px solid #ffd5e3;border-radius:25px;padding:clamp(24px,6vw,42px);text-align:center;box-shadow:0 18px 60px #b52c5b1c;position:relative;z-index:2}
+.eyebrow{font:600 11px/1.4 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#cf5680}
+h1{font-size:clamp(30px,7vw,48px);line-height:1.08;margin:13px 0;color:#a72d5c;font-weight:500}
+h2{font-size:clamp(24px,6vw,34px);font-weight:500;margin:10px 0 18px}
+p{font-size:17px;line-height:1.7;color:#75465a}.small{font:12px Arial,sans-serif;color:#ad748a}
+.primary{border:0;border-radius:999px;padding:14px 28px;background:linear-gradient(100deg,#ff6e9e,#e83d79);color:white;font:600 13px Arial,sans-serif;letter-spacing:.06em;box-shadow:0 8px 20px #e83d7933;margin-top:14px}
+.secondary{border:1px solid #f3a8c1;background:#fff;color:#bd4775;border-radius:999px;padding:12px 20px;font:600 12px Arial,sans-serif;margin:8px}
+.heart{font-size:48px;display:block;filter:drop-shadow(0 5px 8px #f58cac55);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.14)}}
+.float{position:absolute;color:#ffb5cd;opacity:.55;animation:drift 9s linear infinite;pointer-events:none}
+@keyframes drift{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-15vh) rotate(300deg)}}
+.progress{height:4px;background:#ffe0ea;position:absolute;top:0;left:0;right:0}.progress span{display:block;height:100%;width:0;background:#f35b91;transition:width .4s}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}.option{border:1px solid #f5b4ca;border-radius:14px;padding:15px 8px;background:#fff;color:#8e3d5d;font:13px Arial,sans-serif}.option:hover,.option:focus{background:#fff0f5;border-color:#ed6b9b}
+.gift{font-size:76px;animation:bob 2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px)}}
+.letter{background:#fff;border:1px solid #f7d5e1;padding:25px;border-radius:8px;text-align:left;box-shadow:0 8px 25px #b52c5b12}
+.tree-wrap{height:310px;display:flex;align-items:end;justify-content:center;position:relative;margin:5px auto 12px;max-width:360px}
+svg.tree{width:100%;height:100%;overflow:visible}.branch{fill:none;stroke:#76513e;stroke-width:5;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:grow 2.5s ease forwards}.branch.b2{animation-delay:.4s}.branch.b3{animation-delay:.8s}.branch.b4{animation-delay:1.1s}
+@keyframes grow{to{stroke-dashoffset:0}}
+.leaf{opacity:0;transform-origin:center;animation:leaf .6s ease forwards}.leaf:nth-of-type(2n){animation-delay:1.3s}.leaf:nth-of-type(3n){animation-delay:1.6s}@keyframes leaf{to{opacity:1;transform:scale(1)}}
+.final{background:radial-gradient(circle at center,#ffb5cd 0,#f34d88 48%,#9e174f 100%);color:white}.final h1,.final p{color:white}.final .card{background:#ffffff12;border:1px solid #ffffff55;box-shadow:none;backdrop-filter:blur(8px)}
+.final-script{font-size:clamp(46px,12vw,82px);font-style:italic;line-height:1.1;text-shadow:0 4px 25px #7e123b55}
+.envelope{font-size:82px;cursor:pointer;transition:transform .3s}.envelope:hover{transform:translateY(-7px) rotate(-3deg)}
+audio{width:100%;margin-top:18px}
+@media(max-width:420px){.options{grid-template-columns:1fr 1fr}.card{padding:25px 19px}.tree-wrap{height:260px}}
+</style>
+</head>
+<body>
+<div class="progress"><span style="width:100%"></span></div>
+<div id="floaters"></div>
+
+<section class="page active" id="p1">
+ <div class="card"><span class="heart">♥</span><div class="eyebrow">A tiny corner of the universe</div><h1>Hey, Yui.</h1><p>I made something for you.<br>It's small, but every little part of it comes from my heart.</p><a class="primary" href="#p2" style="display:inline-block;text-decoration:none">OPEN YOUR SURPRISE ♥</a><p class="small">made with love, just for you</p></div>
+</section>
+
+<section class="page" id="p2">
+ <div class="card"><div class="eyebrow">A little question</div><h1>Do you know how special you are?</h1><p>There are a thousand ways I could explain it… but let's start with one.</p><div class="options"><a class="option" href="#answer1" style="display:block;text-decoration:none">A little bit? ♡</a><a class="option" href="#answer2" style="display:block;text-decoration:none">More than words can say ♥</a><a class="option" href="#answer3" style="display:block;text-decoration:none">I'm your favourite person 😌</a><a class="option" href="#answer4" style="display:block;text-decoration:none">All of the above ✨</a></div><p class="small" id="answer"></p><a class="primary" href="#p3" style="display:inline-block;text-decoration:none">NEXT →</a></div>
+</section>
+
+
+<section class="page" id="answer1">
+ <div class="card"><div class="eyebrow">Your answer ♥</div><span class="heart">♡</span><h1>A little bit? Then let me remind you: you're precious to me every day. ♥</h1><p>I hope you know just how much you mean to me.</p><a class="primary" href="#p3" style="display:inline-block;text-decoration:none">CONTINUE →</a><p><a class="small" href="#p2">Choose another answer</a></p></div>
+</section>
+
+<section class="page" id="answer2">
+ <div class="card"><div class="eyebrow">Your answer ♥</div><span class="heart">♡</span><h1>Some feelings are bigger than words. That's exactly how I feel about you. ♥</h1><p>I hope you know just how much you mean to me.</p><a class="primary" href="#p3" style="display:inline-block;text-decoration:none">CONTINUE →</a><p><a class="small" href="#p2">Choose another answer</a></p></div>
+</section>
+
+<section class="page" id="answer3">
+ <div class="card"><div class="eyebrow">Your answer ♥</div><span class="heart">♡</span><h1>You have a very special place in my heart. No competition. 😌♥</h1><p>I hope you know just how much you mean to me.</p><a class="primary" href="#p3" style="display:inline-block;text-decoration:none">CONTINUE →</a><p><a class="small" href="#p2">Choose another answer</a></p></div>
+</section>
+
+<section class="page" id="answer4">
+ <div class="card"><div class="eyebrow">Your answer ♥</div><span class="heart">♡</span><h1>Correct choice. You deserve every bit of love in all those answers. ✨♥</h1><p>I hope you know just how much you mean to me.</p><a class="primary" href="#p3" style="display:inline-block;text-decoration:none">CONTINUE →</a><p><a class="small" href="#p2">Choose another answer</a></p></div>
+</section>
+
+<section class="page" id="p3">
+ <div class="card"><div class="eyebrow">A little reminder</div><span class="heart">♡</span><h1>My favourite notification.</h1><p>It's not a message, a call, or a name lighting up my screen.</p><p><b>It's you.</b> Every single time.</p><a class="primary" href="#p4" style="display:inline-block;text-decoration:none">THERE'S MORE ♥</a></div>
+</section>
+
+<section class="page" id="p4">
+ <div class="card"><div class="eyebrow">A gift from my heart</div><div class="gift">🎁</div><h1>A little surprise for you</h1><p>Some things are too precious to wrap. So I made you a little world instead.</p><a class="primary" href="#p5" style="display:inline-block;text-decoration:none">UNWRAP IT</a></div>
+</section>
+
+<section class="page" id="p5">
+ <div class="card"><div class="eyebrow">Growing, just like us</div><h1>Something beautiful takes time.</h1><p>And if I could grow one thing for you, it would be a reminder that you're loved — on ordinary days, difficult days, and all the days in between.</p><div class="tree-wrap"><svg class="tree" viewBox="0 0 320 300" aria-label="An animated tree with a heart-shaped pink canopy">
+ <path class="branch" d="M160 290 C158 230 162 180 158 120 M158 190 C125 160 105 140 83 105 M159 174 C193 147 214 123 235 91 M158 145 C138 115 130 86 127 56 M165 148 C184 113 190 83 190 48 M156 220 C130 204 110 192 92 168 M164 215 C192 199 211 182 229 157"/>
+ <g fill="#ff8fb3">
+ <circle class="leaf" cx="83" cy="95" r="13"/><circle class="leaf" cx="105" cy="111" r="12"/><circle class="leaf" cx="127" cy="53" r="13"/><circle class="leaf" cx="146" cy="80" r="14"/><circle class="leaf" cx="190" cy="47" r="13"/><circle class="leaf" cx="211" cy="74" r="14"/><circle class="leaf" cx="237" cy="88" r="13"/><circle class="leaf" cx="230" cy="154" r="13"/><circle class="leaf" cx="91" cy="166" r="13"/><circle class="leaf" cx="112" cy="188" r="14"/><circle class="leaf" cx="205" cy="183" r="13"/><circle class="leaf" cx="160" cy="35" r="14"/><circle class="leaf" cx="151" cy="112" r="13"/><circle class="leaf" cx="180" cy="113" r="13"/>
+ </g></svg></div><p class="small">May we keep growing, one day at a time. ♥</p><a class="primary" href="#p6" style="display:inline-block;text-decoration:none">READ MY LETTER</a></div>
+</section>
+
+<section class="page" id="p6">
+ <div class="card"><div class="eyebrow">A letter for you</div><h1>To my Yui,</h1><div class="letter"><p>Sometimes I wish I could pause time in the little moments when we're together. Until I can, I'll keep collecting them.</p><p>Thank you for being you — for the smiles, the silly moments, the conversations, and even the quiet pauses. You make ordinary days feel like something worth remembering.</p><p>I may not always find the perfect words, but I hope you never have to wonder whether you matter to me.</p><p><b>You do. So much.</b></p><p>Always yours,<br>♡</p></div><a class="primary" href="#p7" style="display:inline-block;text-decoration:none">ONE LAST THING…</a></div>
+</section>
+
+<section class="page" id="p7">
+ <div class="card"><div class="eyebrow">One little envelope</div><h1>There's something inside.</h1><a class="envelope" href="#p8" style="display:inline-block;text-decoration:none;color:inherit" aria-label="Open the envelope">💌</a><p id="envelopeText">Tap the envelope, sweetheart.</p><div id="secret" hidden><h2>Will you keep making memories with me?</h2><p>Not just the perfect days. All of them. ♥</p><a class="primary" href="#p8" style="display:inline-block;text-decoration:none">YES, ALWAYS ♥</a></div></div>
+</section>
+
+<section class="page final" id="p8">
+ <div class="card"><div class="eyebrow" style="color:#ffe3ed">For you, and only you</div><div class="final-script">I Love You</div><p>More than this little website could ever hold.</p><span style="font-size:36px">♥ ♥ ♥</span><p class="small" style="color:#ffe3ed">Yui × Muru</p><a class="secondary" href="#p1" style="display:inline-block;text-decoration:none">REPLAY OUR LITTLE SURPRISE</a></div>
+</section>
+
+</body></html>
